@@ -21,7 +21,7 @@ installation. It still needs a reachable MySQL or MariaDB server.
 
 ## Build from source
 
-Run from `adapters/mysql` with Rust 1.94 or later:
+Run from `adapters/mysql` with Rust 1.95 or later:
 
 ```bash
 cargo build --locked --release

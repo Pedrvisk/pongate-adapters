@@ -8,7 +8,7 @@ This repository maintains native packages, examples, tests and releases for [Pon
 
 [Datacom](adapters/datacom/) · [MySQL](adapters/mysql/) · [SNMP](adapters/snmp/) · [SSH](adapters/ssh/) · [Telnet](adapters/telnet/) · [NETCONF](adapters/netconf/)
 
-Clone both repositories side by side. Use Rust 1.94 or later. After installing the SSH adapter and allowing the destination, run the example using the vault credential for `sw01`.
+Clone both repositories side by side. Use Rust 1.95 or later. After installing the SSH adapter and allowing the destination, run the example using the vault credential for `sw01`.
 
 ```bash
 git clone https://github.com/Pedrvisk/pongate.git

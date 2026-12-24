@@ -17,7 +17,7 @@ Disable it to use the built-in transport for those operations.
 
 ## Install from source
 
-From `adapters/ssh`, use Rust 1.94 or later. On Linux or macOS:
+From `adapters/ssh`, use Rust 1.95 or later. On Linux or macOS:
 
 ```sh
 cargo build --locked --release

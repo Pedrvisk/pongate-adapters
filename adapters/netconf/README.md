@@ -5,7 +5,7 @@ It uses NETCONF over SSH on the inventory device (default TCP port 830).
 
 ## Install from source
 
-From `adapters/netconf`, use Rust 1.94 or later. On Linux or macOS:
+From `adapters/netconf`, use Rust 1.95 or later. On Linux or macOS:
 
 ```sh
 cargo build --locked --release

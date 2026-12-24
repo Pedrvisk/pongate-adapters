@@ -9,7 +9,7 @@ isolated management network with a dedicated low-privilege account.
 
 ## Install from source
 
-From `adapters/telnet`, use Rust 1.94 or later. On Linux or macOS:
+From `adapters/telnet`, use Rust 1.95 or later. On Linux or macOS:
 
 ```sh
 cargo build --locked --release

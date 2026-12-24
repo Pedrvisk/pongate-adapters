@@ -8,7 +8,7 @@ Este repositório mantém os pacotes nativos, exemplos, testes e releases do [Po
 
 [Datacom](adapters/datacom/) · [MySQL](adapters/mysql/) · [SNMP](adapters/snmp/) · [SSH](adapters/ssh/) · [Telnet](adapters/telnet/) · [NETCONF](adapters/netconf/)
 
-Clone os repositórios lado a lado. Use Rust 1.94 ou superior. Depois de instalar o adapter SSH e autorizar o destino, execute o exemplo com a credencial do cofre de `sw01`.
+Clone os repositórios lado a lado. Use Rust 1.95 ou superior. Depois de instalar o adapter SSH e autorizar o destino, execute o exemplo com a credencial do cofre de `sw01`.
 
 ```bash
 git clone https://github.com/Pedrvisk/pongate.git

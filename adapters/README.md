@@ -17,7 +17,7 @@ Create a directory such as `adapters/acme-db/` with `Cargo.toml`, `src/main.rs`,
 name = "pongate-acme-db"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.94"
+rust-version = "1.95"
 
 [dependencies]
 pongate-adapter-sdk = "1"
