@@ -12,8 +12,7 @@ real password. Changing the login starts a new session.
 </ssh>
 ```
 
-The worker does not support private keys, enable passwords or transactions.
-Disable it to use the built-in transport for those operations.
+On drivers that support `enable`, use `<ssh enable_password="CHANGE-ME">show privilege</ssh>` with a vault login or inline credentials. Repeat the attribute on each block to reuse the privileged session. Use the built-in transport for vault enable passwords, private keys or transactions.
 
 ## Install from source
 

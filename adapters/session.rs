@@ -29,6 +29,7 @@ fn login(
     user: Option<&str>,
     password: Option<&str>,
     stored: Option<&pongate_adapter_sdk::v1::Credential>,
+    enable: Option<&str>,
 ) -> Option<CredentialKind> {
     let (username, password) = match (user, password) {
         (Some(user), Some(password)) => (user, password),
@@ -44,7 +45,7 @@ fn login(
     Some(CredentialKind::Password {
         username: username.into(),
         password: pongate_core::Secret::new(password),
-        enable: None,
+        enable: enable.map(pongate_core::Secret::new),
     })
 }
 
@@ -83,10 +84,19 @@ fn serve<T: Transport>(
         if !network_allowed(&request.net, &request.target.host, request.target.port) {
             return Reply::failure("target not allowed by adapter net permission");
         }
+        let enable = if matches!(tag, "ssh" | "telnet") {
+            request.attrs.get("enable_password").map(String::as_str)
+        } else {
+            None
+        };
+        if enable.is_some_and(|s| s.trim().is_empty() || s.contains(['\r', '\n', '\0'])) {
+            return Reply::failure("invalid enable_password");
+        }
         let Some(login) = login(
             request.attr("user").or_else(|| request.attr("username")),
             request.attr("password"),
             request.credential.as_ref(),
+            enable,
         ) else {
             return Reply::failure("username and password required");
         };
@@ -132,6 +142,7 @@ fn serve<T: Transport>(
             };
         let mut attrs = request.attrs.into_owned();
         for name in [
+            "enable_password",
             "user",
             "username",
             "password",
@@ -176,15 +187,36 @@ mod tests {
             password: "stored".into(),
         };
         assert_eq!(
-            login(None, None, Some(&stored)),
-            login(Some("operator"), Some("stored"), None)
+            login(None, None, Some(&stored), None),
+            login(Some("operator"), Some("stored"), None, None)
         );
         assert_eq!(
-            login(Some("reader"), Some("inline"), Some(&stored)),
-            login(Some("reader"), Some("inline"), None)
+            login(Some("reader"), Some("inline"), Some(&stored), None),
+            login(Some("reader"), Some("inline"), None, None)
         );
-        assert!(login(Some("reader"), None, Some(&stored)).is_none());
-        assert!(login(None, Some("inline"), Some(&stored)).is_none());
+        assert!(login(Some("reader"), None, Some(&stored), None).is_none());
+        assert!(login(None, Some("inline"), Some(&stored), None).is_none());
+    }
+
+    #[test]
+    fn enable_changes_session_login_for_both_credential_sources() {
+        let stored = pongate_adapter_sdk::v1::Credential {
+            username: Some("operator".into()),
+            password: "stored".into(),
+        };
+        let privileged = login(None, None, Some(&stored), Some("first")).unwrap();
+        assert_eq!(
+            Some(privileged.clone()),
+            login(Some("operator"), Some("stored"), None, Some("first"))
+        );
+        assert_ne!(
+            Some(privileged.clone()),
+            login(None, None, Some(&stored), None)
+        );
+        assert_ne!(
+            Some(privileged),
+            login(None, None, Some(&stored), Some("second"))
+        );
     }
     #[test]
     fn allowlist_supports_ipv6_and_bracketed_rules() {

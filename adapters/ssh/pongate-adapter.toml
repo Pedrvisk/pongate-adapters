@@ -1,6 +1,6 @@
 [adapter]
 name = "ssh"
-version = "0.1.0"
+version = "0.2.0"
 description = "Run interactive CLI commands over SSH"
 pongate = ">=0.18"
 native = "pongate-ssh"

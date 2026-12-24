@@ -30,6 +30,8 @@ Após a [instalação do SSH](adapters/ssh/README.md), no Bash ou PowerShell:
 pongate run adapters/ssh/examples/show-version.pg --device sw01
 ```
 
+SSH e Telnet 0.2.0 (compilados do código-fonte) aceitam `enable_password` em blocos como `<ssh enable_password="CHANGE-ME">show privilege</ssh>`. O login continua vindo do cofre, salvo quando informado no bloco. O IPC v1 não encaminha a senha de enable do cofre. Alterar ou remover o atributo inicia outra sessão.
+
 **Instale apenas executáveis confiáveis.** Eles rodam sem sandbox e podem receber a credencial selecionada. SSH, Telnet e NETCONF aceitam `user` e `password`, SNMP aceita `community` e MySQL aceita URL ou usuário e senha. Prefira o cofre. Não versione segredos. Telnet transmite dados sem criptografia.
 
 Consulte o [guia de contribuição](adapters/README.md). Para publicar um pacote, execute `release-native.yml` na `main` com o nome e a tag (por exemplo, `ssh` e `ssh-native-v0.1.0`). Revise o catálogo gerado antes de alterar o índice.

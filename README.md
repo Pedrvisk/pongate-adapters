@@ -30,6 +30,8 @@ After [installing SSH](adapters/ssh/README.md), in Bash or PowerShell:
 pongate run adapters/ssh/examples/show-version.pg --device sw01
 ```
 
+SSH and Telnet 0.2.0 (source builds) accept `enable_password` on blocks such as `<ssh enable_password="CHANGE-ME">show privilege</ssh>`. The login still comes from the vault unless supplied inline. IPC v1 does not forward the vault's enable password. Changing or removing the attribute starts a new session.
+
 **Install only trusted executables.** They run without a sandbox and can receive the selected credential. SSH, Telnet and NETCONF accept `user` and `password`, SNMP accepts `community`, and MySQL accepts a URL or username and password. Prefer the vault. Never commit secrets. Telnet sends data in clear text.
 
 See the [contribution guide](adapters/README.md). To publish a package, dispatch `release-native.yml` on `main` with its name and tag (for example, `ssh` and `ssh-native-v0.1.0`). Review the generated catalog entry before updating the index.

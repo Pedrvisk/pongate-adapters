@@ -42,6 +42,7 @@ Use the device's stored username and password or set the default vault
 credential with `pongate adapter config telnet credential=lab-reader`.
 For inline login, supply both `user` (alias `username`) and `password`.
 Never commit real passwords. Vault storage does not encrypt Telnet traffic.
+On drivers that support `enable`, use `<telnet enable_password="CHANGE-ME">show privilege</telnet>` with either login source. Repeat the attribute on each block to reuse the privileged session. IPC v1 does not forward the vault's enable password.
 
 ```xml
 <telnet user="operator" password="CHANGE-ME">
