@@ -1,0 +1,88 @@
+name: Release native MySQL adapter
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag matching the adapter version (mysql-native-vMAJOR.MINOR.PATCH)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mysql-native-release-${{ inputs.tag }}
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      matrix:
+        include:
+          - runner: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+          - runner: windows-2022
+            target: x86_64-pc-windows-msvc
+          - runner: macos-15
+            target: aarch64-apple-darwin
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and stage assets
+        shell: bash
+        working-directory: adapters/mysql-native
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          rustup toolchain install 1.94.0 --profile minimal --target "$TARGET"
+          cargo +1.94.0 build --locked --release --target "$TARGET"
+          manifest=pongate-adapter.toml
+          suffix=
+          if [[ "$TARGET" == *-windows-* ]]; then
+            manifest=pongate-adapter.windows.toml
+            suffix=.exe
+          fi
+          mkdir -p dist
+          cp "$manifest" "dist/pongate-adapter-$TARGET.toml"
+          cp "target/$TARGET/release/pongate-mysql$suffix" "dist/pongate-mysql-$TARGET$suffix"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mysql-native-${{ matrix.target }}
+          path: adapters/mysql-native/dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mysql-native-*
+          path: dist
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate catalog fragment
+        env:
+          TAG: ${{ inputs.tag }}
+        run: python scripts/mysql-release-catalog.py dist "$GITHUB_REPOSITORY" "$TAG" > mysql-native-catalog.json
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          existing=$(git ls-remote --tags origin "refs/tags/$TAG")
+          if [[ -n "$existing" ]]; then
+            echo "Release tag already exists: $TAG" >&2
+            exit 1
+          fi
+          gh release create "$TAG" dist/mysql-native-*/* --target "$GITHUB_SHA" --title "MySQL nativo $TAG" --generate-notes
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mysql-native-catalog
+          path: mysql-native-catalog.json
+          if-no-files-found: error
