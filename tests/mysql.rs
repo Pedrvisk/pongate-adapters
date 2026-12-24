@@ -251,5 +251,10 @@ fn script_reads_and_writes_real_mysql() {
     );
     assert!(!out.status.success());
     let err = String::from_utf8_lossy(&out.stderr);
-    assert!(err.contains("not allowed"), "{err}");
+    assert!(
+        err.contains("native adapter mysql rejected the request"),
+        "{err}"
+    );
+    assert!(!err.contains("192.0.2.99"));
+    assert!(!err.contains("database not allowed for the adapter"));
 }
