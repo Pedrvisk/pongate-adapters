@@ -1,11 +1,12 @@
 [adapter]
 name = "telnet"
-version = "0.2.0"
+version = "0.3.0"
 description = "Run interactive CLI commands over Telnet"
-pongate = ">=1.5.0"
+pongate = ">=1.6.0"
 native = "pongate-telnet"
 
 [provides]
+device_credentials = true
 tags = ["telnet"]
 
 [permissions]
@@ -15,7 +16,7 @@ db = []
 
 [config.credential]
 type = "string"
-description = "Default vault username and password credential"
+description = "Vault password credential with optional enable password"
 
 [config.connect_timeout]
 type = "integer"

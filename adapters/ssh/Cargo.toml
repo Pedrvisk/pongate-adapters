@@ -1,6 +1,6 @@
 [package]
 name = "pongate-ssh"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.95"
 license = "Apache-2.0"
@@ -9,7 +9,7 @@ publish = false
 [workspace]
 
 [dependencies]
-pongate-adapter-sdk = { version = "1.0.1", path = "../../../pongate/crates/pongate-adapter-sdk" }
+pongate-adapter-sdk = { version = "1.6.0", path = "../../../pongate/crates/pongate-adapter-sdk" }
 pongate-core = { path = "../../../pongate/crates/pongate-core" }
 pongate-ssh = { path = "../../../pongate/crates/transports/pongate-ssh" }
 pongate-drivers = { path = "../../../pongate/crates/pongate-drivers" }

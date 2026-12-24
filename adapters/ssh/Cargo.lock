@@ -992,7 +992,7 @@ dependencies = [
 
 [[package]]
 name = "pongate-adapter-sdk"
-version = "1.5.0"
+version = "1.6.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -1000,7 +1000,7 @@ dependencies = [
 
 [[package]]
 name = "pongate-core"
-version = "1.5.0"
+version = "1.6.0"
 dependencies = [
  "async-trait",
  "serde",
@@ -1010,7 +1010,7 @@ dependencies = [
 
 [[package]]
 name = "pongate-drivers"
-version = "1.5.0"
+version = "1.6.0"
 dependencies = [
  "pongate-core",
  "regex",
@@ -1023,18 +1023,18 @@ dependencies = [
 
 [[package]]
 name = "pongate-ssh"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "pongate-adapter-sdk",
  "pongate-core",
  "pongate-drivers",
- "pongate-ssh 1.5.0",
+ "pongate-ssh 1.6.0",
  "tokio",
 ]
 
 [[package]]
 name = "pongate-ssh"
-version = "1.5.0"
+version = "1.6.0"
 dependencies = [
  "async-trait",
  "pongate-core",

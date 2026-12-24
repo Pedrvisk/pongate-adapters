@@ -1,11 +1,12 @@
 [adapter]
 name = "ssh"
-version = "0.2.0"
+version = "0.3.0"
 description = "Run interactive CLI commands over SSH"
-pongate = ">=0.18"
+pongate = ">=1.6.0"
 native = "pongate-ssh"
 
 [provides]
+device_credentials = true
 tags = ["ssh"]
 
 [permissions]
@@ -15,7 +16,7 @@ db = []
 
 [config.credential]
 type = "string"
-description = "Default vault username and password credential"
+description = "Vault password or SSH key credential"
 
 [config.host_key_policy]
 type = "string"

@@ -2,8 +2,8 @@ use std::io::{self, Read, Write};
 use std::process::ExitCode;
 use std::time::Duration;
 
-use pongate_adapter_sdk::v1::{Reply, ReplyOutput, VERSION, worker_loop};
-use pongate_core::{BlockRequest, Credential, CredentialKind, Target, Transport};
+use pongate_adapter_sdk::v1::{DeviceCredential, Reply, ReplyOutput, VERSION, device_worker_loop};
+use pongate_core::{BlockRequest, Credential, CredentialKind, Secret, Target, Transport};
 fn network_allowed(rules: &[String], host: &str, port: u16) -> bool {
     let normalized_host = host
         .trim_matches(['[', ']'])
@@ -26,26 +26,53 @@ fn network_allowed(rules: &[String], host: &str, port: u16) -> bool {
 }
 
 fn login(
+    tag: &str,
     user: Option<&str>,
     password: Option<&str>,
-    stored: Option<&pongate_adapter_sdk::v1::Credential>,
+    stored: Option<&DeviceCredential>,
     enable: Option<&str>,
 ) -> Option<CredentialKind> {
-    let (username, password) = match (user, password) {
-        (Some(user), Some(password)) => (user, password),
+    let (username, password, enable) = match (user, password) {
+        (Some(user), Some(password)) if !password.trim().is_empty() => (user, password, enable),
         (None, None) => {
             let stored = stored?;
-            (stored.username.as_deref()?, stored.password.as_str())
+            let username = stored
+                .username
+                .as_deref()
+                .filter(|s| !s.trim().is_empty())?;
+            let enable = enable.or(stored.enable.as_deref());
+            if let Some(key) = &stored.private_key {
+                if tag != "ssh"
+                    || key.trim().is_empty()
+                    || stored.password.is_some()
+                    || enable.is_some()
+                {
+                    return None;
+                }
+                return Some(CredentialKind::Key {
+                    username: username.into(),
+                    private_key: Secret::new(key.as_str()),
+                    passphrase: stored.passphrase.as_deref().map(Secret::new),
+                });
+            }
+            if stored.passphrase.is_some() {
+                return None;
+            }
+            (username, stored.password.as_deref()?, enable)
         }
         _ => return None,
     };
-    if username.trim().is_empty() || password.is_empty() {
+    let enable = enable.filter(|_| matches!(tag, "ssh" | "telnet"));
+    if username.trim().is_empty()
+        || password.is_empty()
+        || enable.is_some_and(|s| s.trim().is_empty() || s.contains(['\r', '\n', '\0']))
+    {
         return None;
     }
     Some(CredentialKind::Password {
         username: username.into(),
-        password: pongate_core::Secret::new(password),
-        enable: enable.map(pongate_core::Secret::new),
+        password: Secret::new(password),
+        enable: enable.map(Secret::new),
     })
 }
 
@@ -74,7 +101,7 @@ fn serve<T: Transport>(
         .enable_all()
         .build()?;
     let mut session: Option<(SessionKey, T)> = None;
-    worker_loop(&mut input, &mut output, |request| {
+    device_worker_loop(&mut input, &mut output, |request| {
         let Ok(request) = request else {
             return Reply::failure("invalid request");
         };
@@ -84,21 +111,15 @@ fn serve<T: Transport>(
         if !network_allowed(&request.net, &request.target.host, request.target.port) {
             return Reply::failure("target not allowed by adapter net permission");
         }
-        let enable = if matches!(tag, "ssh" | "telnet") {
-            request.attrs.get("enable_password").map(String::as_str)
-        } else {
-            None
-        };
-        if enable.is_some_and(|s| s.trim().is_empty() || s.contains(['\r', '\n', '\0'])) {
-            return Reply::failure("invalid enable_password");
-        }
+        let attr = |name: &str| request.attrs.get(name).map(String::as_str);
         let Some(login) = login(
-            request.attr("user").or_else(|| request.attr("username")),
-            request.attr("password"),
+            tag,
+            attr("user").or_else(|| attr("username")),
+            attr("password"),
             request.credential.as_ref(),
-            enable,
+            attr("enable_password"),
         ) else {
-            return Reply::failure("username and password required");
+            return Reply::failure("invalid or unsupported device credentials");
         };
         let key = SessionKey {
             id: request.session,
@@ -182,42 +203,76 @@ mod tests {
 
     #[test]
     fn inline_login_replaces_but_never_mixes_with_stored_login() {
-        let stored = pongate_adapter_sdk::v1::Credential {
+        let stored = DeviceCredential {
             username: Some("operator".into()),
-            password: "stored".into(),
+            password: Some("stored".into()),
+            enable: Some("privileged".into()),
+            ..Default::default()
         };
         assert_eq!(
-            login(None, None, Some(&stored), None),
-            login(Some("operator"), Some("stored"), None, None)
+            login("netconf", None, None, Some(&stored), Some("ignored")),
+            login("netconf", Some("operator"), Some("stored"), None, None)
         );
         assert_eq!(
-            login(Some("reader"), Some("inline"), Some(&stored), None),
-            login(Some("reader"), Some("inline"), None, None)
+            login("ssh", Some("reader"), Some("inline"), Some(&stored), None),
+            login("ssh", Some("reader"), Some("inline"), None, None)
         );
-        assert!(login(Some("reader"), None, Some(&stored), None).is_none());
-        assert!(login(None, Some("inline"), Some(&stored), None).is_none());
+        assert!(login("ssh", Some(""), Some(""), Some(&stored), None).is_none());
+        assert!(login("ssh", Some("reader"), None, Some(&stored), None).is_none());
+        assert!(login("ssh", None, Some("inline"), Some(&stored), None).is_none());
     }
 
     #[test]
     fn enable_changes_session_login_for_both_credential_sources() {
-        let stored = pongate_adapter_sdk::v1::Credential {
+        let mut stored = DeviceCredential {
             username: Some("operator".into()),
-            password: "stored".into(),
+            password: Some("stored".into()),
+            enable: Some("first".into()),
+            ..Default::default()
         };
-        let privileged = login(None, None, Some(&stored), Some("first")).unwrap();
-        assert_eq!(
-            Some(privileged.clone()),
-            login(Some("operator"), Some("stored"), None, Some("first"))
-        );
-        assert_ne!(
-            Some(privileged.clone()),
-            login(None, None, Some(&stored), None)
-        );
-        assert_ne!(
-            Some(privileged),
-            login(None, None, Some(&stored), Some("second"))
-        );
+        for tag in ["ssh", "telnet"] {
+            let inline = |enable| login(tag, Some("operator"), Some("stored"), None, enable);
+            let privileged = login(tag, None, None, Some(&stored), None).unwrap();
+            assert_eq!(Some(privileged.clone()), inline(Some("first")));
+            let changed = login(tag, None, None, Some(&stored), Some("second"));
+            assert_eq!(changed, inline(Some("second")));
+            assert_ne!(Some(privileged), changed);
+            assert!(login(tag, None, None, Some(&stored), Some(" ")).is_none());
+        }
+        stored.enable = Some("one\ntwo".into());
+        assert!(login("telnet", None, None, Some(&stored), None).is_none());
     }
+
+    #[test]
+    fn only_ssh_accepts_unmixed_vault_keys() {
+        let mut stored = DeviceCredential {
+            username: Some("operator".into()),
+            private_key: Some("key".into()),
+            passphrase: Some("phrase".into()),
+            ..Default::default()
+        };
+        let key = login("ssh", None, None, Some(&stored), None).unwrap();
+        assert_eq!(
+            key,
+            CredentialKind::Key {
+                username: "operator".into(),
+                private_key: Secret::new("key"),
+                passphrase: Some(Secret::new("phrase")),
+            }
+        );
+        for tag in ["netconf", "telnet"] {
+            assert!(login(tag, None, None, Some(&stored), None).is_none());
+        }
+        assert!(login("ssh", None, None, Some(&stored), Some("enable")).is_none());
+        stored.enable = Some("enable".into());
+        assert!(login("ssh", None, None, Some(&stored), None).is_none());
+        stored.enable = None;
+        stored.password = Some("password".into());
+        assert!(login("ssh", None, None, Some(&stored), None).is_none());
+        stored.private_key = None;
+        assert!(login("ssh", None, None, Some(&stored), None).is_none());
+    }
+
     #[test]
     fn allowlist_supports_ipv6_and_bracketed_rules() {
         assert!(network_allowed(

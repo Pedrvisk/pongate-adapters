@@ -30,7 +30,7 @@ After [installing SSH](adapters/ssh/README.md), in Bash or PowerShell:
 pongate run adapters/ssh/examples/show-version.pg --device sw01
 ```
 
-SSH and Telnet 0.2.0 (source builds) accept `enable_password` on blocks such as `<ssh enable_password="CHANGE-ME">show privilege</ssh>`. The login still comes from the vault unless supplied inline. IPC v1 does not forward the vault's enable password. Changing or removing the attribute starts a new session.
+SSH and Telnet 0.3.0 require Pongate 1.6. Vault password logins include the optional enable password. Override it per block with `enable_password`. An inline login replaces the entire vault login. SSH also accepts vault keys with optional passphrases. Changing credentials opens a new session.
 
 **Install only trusted executables.** They run without a sandbox and can receive the selected credential. SSH, Telnet and NETCONF accept `user` and `password`, SNMP accepts `community`, and MySQL accepts a URL or username and password. Prefer the vault. Never commit secrets. Telnet sends data in clear text.
 

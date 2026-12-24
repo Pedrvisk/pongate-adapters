@@ -9,7 +9,7 @@ publish = false
 [workspace]
 
 [dependencies]
-pongate-adapter-sdk = { version = "1.0.1", path = "../../../pongate/crates/pongate-adapter-sdk" }
+pongate-adapter-sdk = { version = "1.6.0", path = "../../../pongate/crates/pongate-adapter-sdk" }
 pongate-core = { path = "../../../pongate/crates/pongate-core" }
 pongate-ssh = { path = "../../../pongate/crates/transports/pongate-ssh" }
 pongate-netconf = { path = "../../../pongate/crates/transports/pongate-netconf" }

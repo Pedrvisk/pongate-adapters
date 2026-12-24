@@ -1,7 +1,7 @@
 # SSH adapter
 
 Optional native worker for `<ssh>` blocks. It uses the inventory device's host,
-SSH port (default 22), platform and selected username/password credential.
+SSH port (default 22), platform and selected vault login. Version 0.3.0 requires Pongate 1.6 or later and accepts a password with optional enable password, or an OpenSSH private key with optional passphrase.
 
 To supply a login in the script instead, set both attributes. Do not commit a
 real password. Changing the login starts a new session.
@@ -12,7 +12,7 @@ real password. Changing the login starts a new session.
 </ssh>
 ```
 
-On drivers that support `enable`, use `<ssh enable_password="CHANGE-ME">show privilege</ssh>` with a vault login or inline credentials. Repeat the attribute on each block to reuse the privileged session. Use the built-in transport for vault enable passwords, private keys or transactions.
+On drivers that support `enable`, use `<ssh enable_password="CHANGE-ME">show privilege</ssh>` with a vault login or inline credentials. Repeat the attribute on each block to reuse the privileged session. A block enable password overrides the vault value. Do not combine it with a key. Use the built-in transport for transactions.
 
 ## Install from source
 
