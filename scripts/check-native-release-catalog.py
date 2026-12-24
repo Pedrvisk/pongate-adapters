@@ -23,7 +23,7 @@ def metadata(path):
     return {"file": path.name, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 
 
-for name in ("mysql", "datacom", "ssh", "telnet", "snmp", "netconf"):
+for name in ("mysql", "datacom", "ssh", "telnet", "snmp", "netconf", "http"):
     native = repo / "adapters" / name
     version = tomllib.loads((native / "Cargo.toml").read_text(encoding="utf-8"))["package"]["version"]
     tag = f"{name}-native-v{version}"

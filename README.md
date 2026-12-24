@@ -6,7 +6,7 @@ This repository maintains native packages, examples, tests and releases for [Pon
 
 ## Packages
 
-[Datacom](adapters/datacom/) · [MySQL](adapters/mysql/) · [SNMP](adapters/snmp/) · [SSH](adapters/ssh/) · [Telnet](adapters/telnet/) · [NETCONF](adapters/netconf/)
+[Datacom](adapters/datacom/) · [HTTP](adapters/http/) · [MySQL](adapters/mysql/) · [SNMP](adapters/snmp/) · [SSH](adapters/ssh/) · [Telnet](adapters/telnet/) · [NETCONF](adapters/netconf/)
 
 Clone both repositories side by side. Use Rust 1.95 or later. After installing the SSH adapter and allowing the destination, run the example using the vault credential for `sw01`.
 
@@ -28,6 +28,13 @@ After [installing SSH](adapters/ssh/README.md), in Bash or PowerShell:
 
 ```text
 pongate run adapters/ssh/examples/show-version.pg --device sw01
+```
+
+Build the [HTTP adapter](adapters/http/) from source. Grant the API destination, then run the example in Bash or PowerShell. Use `response="json"` or `response="xml"` for strict decoding. The [SOAP example](adapters/http/examples/soap.pg) checks the response status and handles SOAP faults.
+
+```sh
+pongate adapter allow http --net api.example.com:443
+pongate run adapters/http/examples/health.pg --device sw01
 ```
 
 SSH and Telnet 0.3.0 require Pongate 1.6. Vault password logins include the optional enable password. Override it per block with `enable_password`. An inline login replaces the entire vault login. SSH also accepts vault keys with optional passphrases. Changing credentials opens a new session.

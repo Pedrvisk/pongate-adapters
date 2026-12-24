@@ -1,0 +1,14 @@
+[adapter]
+name = "http"
+version = "0.1.0"
+description = "HTTP and HTTPS requests with JSON, XML and SOAP responses"
+pongate = ">=1.5"
+native = "pongate-http.exe"
+
+[provides]
+tags = ["http"]
+
+[permissions]
+net = []
+secrets = []
+db = []

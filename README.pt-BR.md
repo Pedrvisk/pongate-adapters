@@ -6,7 +6,7 @@ Este repositório mantém os pacotes nativos, exemplos, testes e releases do [Po
 
 ## Pacotes
 
-[Datacom](adapters/datacom/) · [MySQL](adapters/mysql/) · [SNMP](adapters/snmp/) · [SSH](adapters/ssh/) · [Telnet](adapters/telnet/) · [NETCONF](adapters/netconf/)
+[Datacom](adapters/datacom/) · [HTTP](adapters/http/) · [MySQL](adapters/mysql/) · [SNMP](adapters/snmp/) · [SSH](adapters/ssh/) · [Telnet](adapters/telnet/) · [NETCONF](adapters/netconf/)
 
 Clone os repositórios lado a lado. Use Rust 1.95 ou superior. Depois de instalar o adapter SSH e autorizar o destino, execute o exemplo com a credencial do cofre de `sw01`.
 
@@ -28,6 +28,13 @@ Após a [instalação do SSH](adapters/ssh/README.md), no Bash ou PowerShell:
 
 ```text
 pongate run adapters/ssh/examples/show-version.pg --device sw01
+```
+
+Compile o [adapter HTTP](adapters/http/) a partir do código-fonte. Autorize o destino da API e execute o exemplo no Bash ou PowerShell. Use `response="json"` ou `response="xml"` para exigir o formato. O [exemplo SOAP](adapters/http/examples/soap.pg) verifica o status e trata falhas SOAP.
+
+```sh
+pongate adapter allow http --net api.example.com:443
+pongate run adapters/http/examples/health.pg --device sw01
 ```
 
 SSH e Telnet 0.3.0 exigem Pongate 1.6. Logins por senha do cofre incluem a senha opcional de enable. Use `enable_password` para sobrescrevê-la por bloco. Um login no bloco substitui toda a credencial do cofre. SSH também aceita chaves do cofre com frase secreta opcional. Alterar a credencial abre outra sessão.

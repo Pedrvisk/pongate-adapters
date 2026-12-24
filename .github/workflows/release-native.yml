@@ -14,6 +14,7 @@ on:
           - telnet
           - snmp
           - netconf
+          - http
       tag:
         description: Release tag matching the adapter version (ADAPTER-native-vMAJOR.MINOR.PATCH)
         required: true

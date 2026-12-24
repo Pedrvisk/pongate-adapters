@@ -1,0 +1,19 @@
+[package]
+name = "pongate-http"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "Apache-2.0"
+publish = false
+
+[workspace]
+
+[dependencies]
+base64 = "0.22"
+pongate-adapter-sdk = { version = "1.0.1", path = "../../../pongate/crates/pongate-adapter-sdk" }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+roxmltree = "0.21"
+serde_json = "1"
+
+[lints.rust]
+unsafe_code = "forbid"

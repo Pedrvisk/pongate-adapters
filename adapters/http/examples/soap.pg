@@ -1,0 +1,6 @@
+<http method="POST" url="https://api.example.com/soap" timeout_ms="5000" soap_action="urn:Status" response="xml" as="reply">
+  <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+    <s:Body><Status xmlns="urn:service"/></s:Body>
+  </s:Envelope>
+</http>
+<log>{% if reply.structured.ok %}SOAP success{% else %}SOAP request failed{% endif %} (HTTP {{ reply.structured.status }})</log>

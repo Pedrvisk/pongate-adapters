@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        adapter: [datacom, mysql, snmp, ssh, telnet, netconf]
+        adapter: [datacom, mysql, snmp, ssh, telnet, netconf, http]
     defaults:
       run:
         working-directory: pongate-adapters/adapters/${{ matrix.adapter }}

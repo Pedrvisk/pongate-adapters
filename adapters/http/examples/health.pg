@@ -1,0 +1,2 @@
+<http url="https://api.example.com/health" as="health"></http>
+<log>HTTP status: {{ health.structured.status }}</log>

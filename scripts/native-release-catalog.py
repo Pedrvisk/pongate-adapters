@@ -24,7 +24,7 @@ def catalog(directory, repository, name, tag):
     component = r"[A-Za-z0-9_-](?:[A-Za-z0-9_.-]{0,126}[A-Za-z0-9_-])?"
     if not re.fullmatch(f"{component}/{component}", repository):
         raise ValueError("Expected OWNER/REPO")
-    if name not in {"mysql", "datacom", "ssh", "telnet", "snmp", "netconf"}:
+    if name not in {"mysql", "datacom", "ssh", "telnet", "snmp", "netconf", "http"}:
         raise ValueError("Unsupported native adapter")
     prefix = f"{name}-native-"
     if len(tag) > 128 or not re.fullmatch(rf"{prefix}v[0-9]+\.[0-9]+\.[0-9]+", tag):
