@@ -46,7 +46,9 @@ async fn call(
             .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
             .collect::<BTreeMap<_, _>>(),
     };
-    session.execute(&request, &Vars::new()).await
+    let result = session.execute(&request, &Vars::new()).await;
+    session.close().await?;
+    result
 }
 
 fn test_mysql() -> Option<(String, String, String, String)> {
