@@ -7,29 +7,31 @@ and the `<datacom>` tag, which parses DmOS output into JSON (`op` = `onus`,
 `onu`, `rssi`, `alarms`, `table`, `kv`). It requires neither network access
 nor secrets.
 
-Installation (included in the pongate catalog):
+Install from the repository root:
 
 ```bash
-pongate adapter install datacom
+pongate adapter install ./adapters/datacom
 ```
 
 See [`examples/`](examples) for recipes and the
-[pongate README](../../README.md#adapter-datacom-dmos) for full documentation.
+[pongate README](https://github.com/Pedrvisk/pongate#adapter-datacom-dmos) for full documentation.
 
 ## Build
 
+Run from `adapters/datacom`.
+
 ```bash
 rustup target add wasm32-wasip2
-cargo test
-cd .. && ./build-catalog.sh   # builds and updates bins/pongate/catalog
+cargo test --locked
+cargo build --locked --release --target wasm32-wasip2
+cp target/wasm32-wasip2/release/pongate_adapter_datacom.wasm adapter.wasm
 ```
 
 ```powershell
 rustup target add wasm32-wasip2
-cargo test
-cargo build --release --target wasm32-wasip2
+cargo test --locked
+cargo build --locked --release --target wasm32-wasip2
 Copy-Item target\wasm32-wasip2\release\pongate_adapter_datacom.wasm adapter.wasm
-# then copy pongate-adapter.toml, adapter.wasm, and drivers\ to ..\..\bins\pongate\catalog\datacom
 ```
 
 ## What was tested

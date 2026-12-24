@@ -1,6 +1,24 @@
 # Catálogo de adapters do pongate
 
-Índice oficial de adapters nativos da comunidade para o [pongate](https://github.com/Pedrvisk/pongate). O arquivo [`catalog-v1.json`](catalog-v1.json) começa vazio. Só recebe entradas depois da publicação e revisão dos artefatos.
+Repositório oficial de adapters da comunidade para o [pongate](https://github.com/Pedrvisk/pongate).
+
+## Adapters neste repositório
+
+| Adapter | Uso | Instalação |
+| --- | --- | --- |
+| [MySQL nativo](adapters/mysql-native) | Consultas e escritas MySQL/MariaDB via processo local. Requer Pongate 0.18 ou posterior. | Veja o [guia de instalação](adapters/mysql-native#install-a-release-package). |
+| [MySQL WASM](adapters/mysql) | Consultas e escritas MySQL/MariaDB via componente WASM. Requer Pongate 0.17 ou posterior. | `pongate adapter install ./adapters/mysql` |
+| [Datacom WASM](adapters/datacom) | Driver `datacom_dmos` para OLTs e switches DmOS. A tag `<datacom>` converte saídas CLI em JSON. Requer Pongate 0.16 ou posterior. | `pongate adapter install ./adapters/datacom` |
+
+Execute os comandos locais da raiz do clone. Os dois pacotes WASM incluem `adapter.wasm` para instalação offline. As duas variantes MySQL usam o nome `mysql`: instalar uma substitui a outra. Revise as permissões e reaplique as autorizações de banco e credenciais após a troca.
+
+## Publicar MySQL nativo
+
+1. Na aba Actions, execute **Release native MySQL adapter** em `main` com uma nova tag `mysql-native-vMAJOR.MINOR.PATCH` correspondente à versão dos manifestos e do crate.
+2. O workflow publica manifesto e executável separados por alvo: Linux x86-64, Windows x86-64 e macOS ARM64. Baixe o artefato de execução `mysql-native-catalog` para obter o fragmento `mysql-native-catalog.json` com tamanhos e hashes SHA-256.
+3. Verifique o fragmento contra os assets publicados. Após revisão, proponha a inclusão ou substituição da entrada `mysql` em `catalog-v1.json`. O workflow não altera o índice.
+
+O índice [`catalog-v1.json`](catalog-v1.json) é exclusivo para releases nativas. Por isso, MySQL WASM e Datacom ficam documentados acima, fora do JSON. O índice começa vazio até a aprovação de uma release nativa.
 
 ## Enviar um adapter
 

@@ -9,9 +9,15 @@ but the operating system does not enforce that list for the process.
 
 ## Install a release package
 
-Download the `pongate-adapter-mysql` archive for your OS and architecture from
-the [Pongate releases](https://github.com/Pedrvisk/pongate/releases). Extract it
-and run `pongate adapter install <extracted-directory>`.
+Once a release is approved and indexed, install with `pongate adapter install mysql`
+in a terminal that supports interactive confirmation.
+
+To install manually, first review the adapter and verify both target-specific assets
+from the [adapter repository releases](https://github.com/Pedrvisk/pongate-adapters/releases)
+against the [catalog](../../README.md#verificar-os-assets). Place them in one directory.
+Rename the manifest to `pongate-adapter.toml` and rename the executable to `pongate-mysql`
+(`pongate-mysql.exe` on Windows). On Linux and macOS run `chmod +x` on the executable.
+Run `pongate adapter install <package-directory>` and confirm the native trust prompt.
 The prebuilt adapter does not require Rust, a MySQL client, or a MySQL driver
 installation. It still needs a reachable MySQL or MariaDB server.
 

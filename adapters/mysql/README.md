@@ -7,9 +7,9 @@ as JSON. No databases are allowed by default. An administrator must allow
 each one after installation.
 
 ```bash
-pongate adapter install mysql
+pongate adapter install ./adapters/mysql  # from the repository root
 pongate adapter allow mysql --db 10.0.0.5:3306 --secret banco-noc
-PONGATE_PASSWORD='S3nha-do-banco' pongate credential add banco-noc -u coleta
+pongate credential add banco-noc -u coleta
 ```
 
 ```xml
@@ -20,22 +20,24 @@ PONGATE_PASSWORD='S3nha-do-banco' pongate credential add banco-noc -u coleta
 ```
 
 See [`examples/`](examples) for a recipe and the
-[pongate README](../../README.md#adapter-mysql) for full documentation.
+[pongate README](https://github.com/Pedrvisk/pongate#adapter-mysql) for full documentation.
 
 ## Build
 
+Run from `adapters/mysql`.
+
 ```bash
 rustup target add wasm32-wasip2
-cargo test
-cd .. && ./build-catalog.sh mysql   # builds and updates bins/pongate/catalog
+cargo test --locked
+cargo build --locked --release --target wasm32-wasip2
+cp target/wasm32-wasip2/release/pongate_adapter_mysql.wasm adapter.wasm
 ```
 
 ```powershell
 rustup target add wasm32-wasip2
-cargo test
-cargo build --release --target wasm32-wasip2
+cargo test --locked
+cargo build --locked --release --target wasm32-wasip2
 Copy-Item target\wasm32-wasip2\release\pongate_adapter_mysql.wasm adapter.wasm
-# then copy pongate-adapter.toml and adapter.wasm to ..\..\bins\pongate\catalog\mysql
 ```
 
 ## What was tested
