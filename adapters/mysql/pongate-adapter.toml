@@ -1,6 +1,6 @@
 [adapter]
 name = "mysql"
-version = "0.1.0"
+version = "0.1.1"
 description = "MySQL/MariaDB queries and writes from scripts"
 pongate = ">=0.18"
 native = "pongate-mysql"

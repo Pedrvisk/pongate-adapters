@@ -1,24 +1,10 @@
+use pongate_adapter_sdk::network_allowed;
 use std::io::{self, Read, Write};
 use std::process::ExitCode;
 
 use pongate_adapter_sdk::v1::{Reply, VERSION, worker_loop};
 use pongate_core::{BlockRequest, Credential, CredentialKind, Target, Transport, Vars};
 use pongate_snmp::{SnmpConfig, SnmpTransport};
-
-fn network_allowed(rules: &[String], host: &str, port: u16) -> bool {
-    rules.iter().any(|rule| {
-        let Some((rule_host, rule_port)) = rule.rsplit_once(':') else {
-            return false;
-        };
-        let normalized_host = host.trim_end_matches('.').to_ascii_lowercase();
-        let host_ok = match rule_host.strip_prefix("*.") {
-            Some(suffix) => normalized_host.ends_with(&format!(".{suffix}")),
-            None => normalized_host == rule_host,
-        };
-        let port_ok = rule_port == "*" || rule_port.parse::<u16>().ok() == Some(port);
-        host_ok && port_ok
-    })
-}
 
 fn serve(mut input: impl Read, mut output: impl Write) -> io::Result<()> {
     let runtime = tokio::runtime::Builder::new_current_thread()

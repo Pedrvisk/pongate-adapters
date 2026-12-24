@@ -1,6 +1,6 @@
 [adapter]
 name = "snmp"
-version = "0.1.0"
+version = "0.1.1"
 description = "SNMP v1/v2c operations over UDP"
 pongate = ">=0.18"
 native = "pongate-snmp"

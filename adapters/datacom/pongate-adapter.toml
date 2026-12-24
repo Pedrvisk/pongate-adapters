@@ -1,6 +1,6 @@
 [adapter]
 name = "datacom"
-version = "0.1.0"
+version = "0.1.1"
 description = "Datacom DmOS (OLTs and switches): CLI/SSH driver and JSON parsing of command output"
 pongate = ">=0.18"
 native = "pongate-datacom"

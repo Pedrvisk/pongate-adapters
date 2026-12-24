@@ -33,6 +33,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Pedrvisk/pongate
+          ref: d8d9b22766ded27010e00fe75a37de91e17d7de7 # v1.7.0
           path: pongate
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable

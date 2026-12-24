@@ -8,6 +8,8 @@ Este repositório mantém os pacotes nativos, exemplos, testes e releases do [Po
 
 [Datacom](adapters/datacom/) · [HTTP](adapters/http/) · [MySQL](adapters/mysql/) · [SNMP](adapters/snmp/) · [SSH](adapters/ssh/) · [Telnet](adapters/telnet/) · [NETCONF](adapters/netconf/)
 
+Cada adapter compila de forma independente com seu próprio `Cargo.toml`. Basta manter o diretório `adapters/<nome>/` escolhido e o repositório `pongate` ao lado de `pongate-adapters` para acessar o SDK 1.7.0 e as demais crates locais. SSH, Telnet e NETCONF usam a feature `session` do SDK.
+
 Clone os repositórios lado a lado. Use Rust 1.95 ou superior. Depois de instalar o adapter SSH e autorizar o destino, execute o exemplo com a credencial do cofre de `sw01`.
 
 ```bash

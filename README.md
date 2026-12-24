@@ -8,6 +8,8 @@ This repository maintains native packages, examples, tests and releases for [Pon
 
 [Datacom](adapters/datacom/) · [HTTP](adapters/http/) · [MySQL](adapters/mysql/) · [SNMP](adapters/snmp/) · [SSH](adapters/ssh/) · [Telnet](adapters/telnet/) · [NETCONF](adapters/netconf/)
 
+Each adapter builds independently from its own `Cargo.toml`. You only need the selected `adapters/<name>/` directory and a sibling `pongate` checkout for the SDK 1.7.0 and other local crates. SSH, Telnet and NETCONF use the SDK's `session` feature.
+
 Clone both repositories side by side. Use Rust 1.95 or later. After installing the SSH adapter and allowing the destination, run the example using the vault credential for `sw01`.
 
 ```bash

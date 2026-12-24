@@ -1,15 +1,10 @@
 use pongate_netconf::{NetconfConfig, NetconfTransport};
 use std::process::ExitCode;
 
-#[path = "../../session.rs"]
-mod session;
-#[path = "../../ssh_config.rs"]
-mod ssh_config;
-
 fn main() -> ExitCode {
-    session::run("netconf", |timeout, policy| {
+    pongate_adapter_sdk::session::run("netconf", |timeout, policy| {
         Some(NetconfTransport::new(NetconfConfig {
-            ssh: ssh_config::config(timeout, policy)?,
+            ssh: pongate_ssh::SshConfig::from_policy(timeout, policy)?,
             ..NetconfConfig::default()
         }))
     })

@@ -1,3 +1,4 @@
+use pongate_adapter_sdk::network_allowed;
 use std::io::{self, Read};
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
@@ -15,19 +16,6 @@ mod xml;
 const MAX_BYTES: usize = 1024 * 1024;
 const TIMEOUT: Duration = Duration::from_secs(30);
 type Result<T> = std::result::Result<T, &'static str>;
-
-fn allows(rule: &str, host: &str, port: u16) -> bool {
-    let Some((name, service)) = rule.rsplit_once(':') else {
-        return false;
-    };
-    let host = host.trim_end_matches('.');
-    let name = name.to_ascii_lowercase();
-    let matches = match name.strip_prefix("*.") {
-        Some(suffix) => host.ends_with(&format!(".{suffix}")),
-        None => host == name,
-    };
-    matches && (service == "*" || service.parse::<u16>() == Ok(port))
-}
 
 fn destination(request: &Request<'_>) -> Result<Url> {
     let invalid = "invalid HTTP URL";
@@ -53,7 +41,7 @@ fn destination(request: &Request<'_>) -> Result<Url> {
         .port_or_known_default()
         .filter(|p| *p != 0)
         .ok_or(invalid)?;
-    if !request.net.iter().any(|rule| allows(rule, host, port)) {
+    if !network_allowed(&request.net, host, port) {
         return Err("HTTP destination not allowed");
     }
     Ok(url)

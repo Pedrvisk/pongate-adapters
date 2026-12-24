@@ -1,6 +1,6 @@
 [package]
 name = "pongate-netconf"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.95"
 license = "Apache-2.0"
@@ -9,11 +9,9 @@ publish = false
 [workspace]
 
 [dependencies]
-pongate-adapter-sdk = { version = "1.6.0", path = "../../../pongate/crates/pongate-adapter-sdk" }
-pongate-core = { path = "../../../pongate/crates/pongate-core" }
+pongate-adapter-sdk = { version = "1.7.0", features = ["session"], path = "../../../pongate/crates/pongate-adapter-sdk" }
 pongate-ssh = { path = "../../../pongate/crates/transports/pongate-ssh" }
 pongate-netconf = { path = "../../../pongate/crates/transports/pongate-netconf" }
-tokio = { version = "1", features = ["rt", "net", "time"] }
 
 [lints.rust]
 unsafe_code = "forbid"
