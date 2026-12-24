@@ -1,4 +1,284 @@
 {
   "version": 1,
-  "entries": []
+  "entries": [
+    {
+      "name": "datacom",
+      "repository": "Pedrvisk/pongate-adapters",
+      "release": "datacom-native-v0.1.0",
+      "targets": {
+        "aarch64-apple-darwin": {
+          "manifest": {
+            "file": "pongate-adapter-aarch64-apple-darwin.toml",
+            "size": 330,
+            "sha256": "eb0be157beeba40f46c9dcd96365e752d6122c5ea54c445a02dbb33ccce46dc3"
+          },
+          "executable": {
+            "file": "pongate-datacom-aarch64-apple-darwin",
+            "size": 402000,
+            "sha256": "618ba2a7b395b4792ed7b6b1956d01832690a85690b22c05c5ee02246e6aac12"
+          },
+          "drivers": {
+            "datacom_dmos": {
+              "file": "datacom_dmos-aarch64-apple-darwin.toml",
+              "size": 880,
+              "sha256": "29b55e92c40afb62907db970e887195ee4c19e6c2e04b9aeaea4ba4b0b33085d"
+            }
+          }
+        },
+        "x86_64-pc-windows-msvc": {
+          "manifest": {
+            "file": "pongate-adapter-x86_64-pc-windows-msvc.toml",
+            "size": 349,
+            "sha256": "ef201c9f24ce6af71b55b8992cc5f6a50fd655ffb8e1aaaf2acd5bba6f57f0db"
+          },
+          "executable": {
+            "file": "pongate-datacom-x86_64-pc-windows-msvc.exe",
+            "size": 238592,
+            "sha256": "607acb3b2b15520612be0396b507b4ef25b5c1401043bf7e093516ced60ffa41"
+          },
+          "drivers": {
+            "datacom_dmos": {
+              "file": "datacom_dmos-x86_64-pc-windows-msvc.toml",
+              "size": 908,
+              "sha256": "e93a0fdc6155ae2907a1f298f312cd94fdc2773c3164ab9e7757dffccea57171"
+            }
+          }
+        },
+        "x86_64-unknown-linux-gnu": {
+          "manifest": {
+            "file": "pongate-adapter-x86_64-unknown-linux-gnu.toml",
+            "size": 330,
+            "sha256": "eb0be157beeba40f46c9dcd96365e752d6122c5ea54c445a02dbb33ccce46dc3"
+          },
+          "executable": {
+            "file": "pongate-datacom-x86_64-unknown-linux-gnu",
+            "size": 430880,
+            "sha256": "fdd07e0e825ec0f73075b5af79270bf23820f93408f4a1242ccce7c08d51fc9a"
+          },
+          "drivers": {
+            "datacom_dmos": {
+              "file": "datacom_dmos-x86_64-unknown-linux-gnu.toml",
+              "size": 880,
+              "sha256": "29b55e92c40afb62907db970e887195ee4c19e6c2e04b9aeaea4ba4b0b33085d"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "mysql",
+      "repository": "Pedrvisk/pongate-adapters",
+      "release": "mysql-native-v0.1.0",
+      "targets": {
+        "aarch64-apple-darwin": {
+          "manifest": {
+            "file": "pongate-adapter-aarch64-apple-darwin.toml",
+            "size": 493,
+            "sha256": "3921eaa6f021cc78a0aa74bac7e570d5094f5d98642601f4ef4f5aa99d5cd899"
+          },
+          "executable": {
+            "file": "pongate-mysql-aarch64-apple-darwin",
+            "size": 3958832,
+            "sha256": "3d3fb7d3487205c05e357182384d3dd85018d37c7df87dfaa85e396b9f5029ea"
+          }
+        },
+        "x86_64-pc-windows-msvc": {
+          "manifest": {
+            "file": "pongate-adapter-x86_64-pc-windows-msvc.toml",
+            "size": 524,
+            "sha256": "224da2579aeea93855b4c2c00506f152f2f0c7dbb37942799e65ff00f1c8749e"
+          },
+          "executable": {
+            "file": "pongate-mysql-x86_64-pc-windows-msvc.exe",
+            "size": 3499520,
+            "sha256": "113fb59c5b513ed33598ed64a5f50a4cb3205bf315b83addf175625021a74329"
+          }
+        },
+        "x86_64-unknown-linux-gnu": {
+          "manifest": {
+            "file": "pongate-adapter-x86_64-unknown-linux-gnu.toml",
+            "size": 493,
+            "sha256": "3921eaa6f021cc78a0aa74bac7e570d5094f5d98642601f4ef4f5aa99d5cd899"
+          },
+          "executable": {
+            "file": "pongate-mysql-x86_64-unknown-linux-gnu",
+            "size": 4802024,
+            "sha256": "f457188a5d20d2c5b0924afcc205a39119ae21b6a174f5029ef44d506c571f3b"
+          }
+        }
+      }
+    },
+    {
+      "name": "netconf",
+      "repository": "Pedrvisk/pongate-adapters",
+      "release": "netconf-native-v0.1.0",
+      "targets": {
+        "aarch64-apple-darwin": {
+          "manifest": {
+            "file": "pongate-adapter-aarch64-apple-darwin.toml",
+            "size": 645,
+            "sha256": "1d08f98d8d23d8103982b1925ce6fd05cdc1c3fe86f293d045caeeda94c309aa"
+          },
+          "executable": {
+            "file": "pongate-netconf-aarch64-apple-darwin",
+            "size": 4599904,
+            "sha256": "d7fd75af9ab22b2801ec6b06d557bf3b29cd3696e216faa43b4cb361c420ffa5"
+          }
+        },
+        "x86_64-pc-windows-msvc": {
+          "manifest": {
+            "file": "pongate-adapter-x86_64-pc-windows-msvc.toml",
+            "size": 682,
+            "sha256": "98b2ac92de09420939562c78e0403d69a97c1aa707c7f31327af5413b18f55d9"
+          },
+          "executable": {
+            "file": "pongate-netconf-x86_64-pc-windows-msvc.exe",
+            "size": 4844032,
+            "sha256": "9d66ba571f110dda6f1fd063aa894fcddf840a2d56bbabc04e4f6104f9fab8fb"
+          }
+        },
+        "x86_64-unknown-linux-gnu": {
+          "manifest": {
+            "file": "pongate-adapter-x86_64-unknown-linux-gnu.toml",
+            "size": 645,
+            "sha256": "1d08f98d8d23d8103982b1925ce6fd05cdc1c3fe86f293d045caeeda94c309aa"
+          },
+          "executable": {
+            "file": "pongate-netconf-x86_64-unknown-linux-gnu",
+            "size": 5848464,
+            "sha256": "d552ef166183fd24d2273e24407aa49cfb5b8b1fac9cef900352dff1a834bdcf"
+          }
+        }
+      }
+    },
+    {
+      "name": "snmp",
+      "repository": "Pedrvisk/pongate-adapters",
+      "release": "snmp-native-v0.1.0",
+      "targets": {
+        "aarch64-apple-darwin": {
+          "manifest": {
+            "file": "pongate-adapter-aarch64-apple-darwin.toml",
+            "size": 679,
+            "sha256": "ec76cf8868a8204a454c439a984f5d1913d92dbc7486188bc3a75cfca8af1dd6"
+          },
+          "executable": {
+            "file": "pongate-snmp-aarch64-apple-darwin",
+            "size": 1209328,
+            "sha256": "ead01c7376cdf8be7af4e609856b071f486ec393eba64d0b6e915593c12ea1c9"
+          }
+        },
+        "x86_64-pc-windows-msvc": {
+          "manifest": {
+            "file": "pongate-adapter-x86_64-pc-windows-msvc.toml",
+            "size": 721,
+            "sha256": "e1149ffe97c0b04b4a225c998742ec4bef243d7c7c9c7a09fade0ed0e5d4dc80"
+          },
+          "executable": {
+            "file": "pongate-snmp-x86_64-pc-windows-msvc.exe",
+            "size": 875008,
+            "sha256": "d9237f7f050b67a918f8a39115fe7a9f6d07a2ac0a1e943e8a7a664b59ece389"
+          }
+        },
+        "x86_64-unknown-linux-gnu": {
+          "manifest": {
+            "file": "pongate-adapter-x86_64-unknown-linux-gnu.toml",
+            "size": 679,
+            "sha256": "ec76cf8868a8204a454c439a984f5d1913d92dbc7486188bc3a75cfca8af1dd6"
+          },
+          "executable": {
+            "file": "pongate-snmp-x86_64-unknown-linux-gnu",
+            "size": 1359032,
+            "sha256": "96d1ad7fe959d27d7ca2e6da10c508f48c27b8d9f98fc8920d5d5b1341bd10aa"
+          }
+        }
+      }
+    },
+    {
+      "name": "ssh",
+      "repository": "Pedrvisk/pongate-adapters",
+      "release": "ssh-native-v0.1.0",
+      "targets": {
+        "aarch64-apple-darwin": {
+          "manifest": {
+            "file": "pongate-adapter-aarch64-apple-darwin.toml",
+            "size": 766,
+            "sha256": "6d789eca89ef86e7f30c05c1c081bc39fa49c6039ce22b760fb1206e8409ff18"
+          },
+          "executable": {
+            "file": "pongate-ssh-aarch64-apple-darwin",
+            "size": 6470864,
+            "sha256": "77143ec0f54f238de871dfa763b36e1becf8b796d85348ca2eeef7689284b610"
+          }
+        },
+        "x86_64-pc-windows-msvc": {
+          "manifest": {
+            "file": "pongate-adapter-x86_64-pc-windows-msvc.toml",
+            "size": 811,
+            "sha256": "f45829c4f7ed2879dc8b1c49e60b426dcf655d884d5c98d6f2667bf5b565cf35"
+          },
+          "executable": {
+            "file": "pongate-ssh-x86_64-pc-windows-msvc.exe",
+            "size": 6617088,
+            "sha256": "83b3fb79146e4b7e3fa63dd39ee5b48f867d711c1922bf15a578e790dc604509"
+          }
+        },
+        "x86_64-unknown-linux-gnu": {
+          "manifest": {
+            "file": "pongate-adapter-x86_64-unknown-linux-gnu.toml",
+            "size": 766,
+            "sha256": "6d789eca89ef86e7f30c05c1c081bc39fa49c6039ce22b760fb1206e8409ff18"
+          },
+          "executable": {
+            "file": "pongate-ssh-x86_64-unknown-linux-gnu",
+            "size": 8196744,
+            "sha256": "8221ef271d37cf20f8657c024cff7a942963084b8cabb90da3a230653d65bb26"
+          }
+        }
+      }
+    },
+    {
+      "name": "telnet",
+      "repository": "Pedrvisk/pongate-adapters",
+      "release": "telnet-native-v0.1.0",
+      "targets": {
+        "aarch64-apple-darwin": {
+          "manifest": {
+            "file": "pongate-adapter-aarch64-apple-darwin.toml",
+            "size": 632,
+            "sha256": "4c494c85e6a4bc2b7cadf06b41979303f6f225ac7d54c0385f284b172b5c10cd"
+          },
+          "executable": {
+            "file": "pongate-telnet-aarch64-apple-darwin",
+            "size": 3266208,
+            "sha256": "c382f483d50b5c50ec776372c1ab1afbc0b54efcff85458217a768549bdb2c19"
+          }
+        },
+        "x86_64-pc-windows-msvc": {
+          "manifest": {
+            "file": "pongate-adapter-x86_64-pc-windows-msvc.toml",
+            "size": 672,
+            "sha256": "eed8a46409c711b0724c11d35fef3c1f410212e25e40a240216ecb01e4175ec2"
+          },
+          "executable": {
+            "file": "pongate-telnet-x86_64-pc-windows-msvc.exe",
+            "size": 2785280,
+            "sha256": "07243b8dba89c9d47a7f8f6dca3295d757bb3cdcb4492aedd8de5a392f20f0ea"
+          }
+        },
+        "x86_64-unknown-linux-gnu": {
+          "manifest": {
+            "file": "pongate-adapter-x86_64-unknown-linux-gnu.toml",
+            "size": 632,
+            "sha256": "4c494c85e6a4bc2b7cadf06b41979303f6f225ac7d54c0385f284b172b5c10cd"
+          },
+          "executable": {
+            "file": "pongate-telnet-x86_64-unknown-linux-gnu",
+            "size": 4068104,
+            "sha256": "c21ac36fb8c2eba991fdae13349040456b0da1095fcd6dcd085ebb56ea2ddd2d"
+          }
+        }
+      }
+    }
+  ]
 }
