@@ -1,43 +1,43 @@
-# Pongate adapter catalog
+# Pongate adapters
 
 [Português (Brasil)](README.pt-BR.md)
 
-Official repository for community adapters for [Pongate](https://github.com/Pedrvisk/pongate). The [v1 index](catalog-v1.json) lists reviewed native releases only and is currently empty. The WASM adapters below install from a local clone, not from the index.
+This repository maintains native packages, examples, tests and releases for [Pongate](https://github.com/Pedrvisk/pongate). The [catalog](catalog-v1.json) lists reviewed releases only. Until a package is listed, build it locally and follow its installation guide.
 
-## Adapters in this repository
+## Packages
 
-| Adapter | What it does | Minimum Pongate |
-| --- | --- | --- |
-| [Datacom WASM](adapters/datacom) | Provides the `datacom_dmos` CLI/SSH driver for DmOS OLTs and switches. The `<datacom>` tag parses CLI output as JSON. | 0.16 |
-| [MySQL WASM](adapters/mysql) | Queries and writes to MySQL or MariaDB from scripts through a WASM component. | 0.17 |
-| [MySQL native](adapters/mysql-native) | Queries and writes to MySQL or MariaDB from scripts through a local process. | 0.18 |
+[Datacom](adapters/datacom/) · [MySQL](adapters/mysql/) · [SNMP](adapters/snmp/) · [SSH](adapters/ssh/) · [Telnet](adapters/telnet/) · [NETCONF](adapters/netconf/)
 
-## Install locally
+Clone both repositories side by side. Use Rust 1.94 or later. After installing the SSH adapter and allowing the destination, run the example using the vault credential for `sw01`.
 
-Run from the clone root. Both WASM package directories contain their manifest and `adapter.wasm`:
-
-```text
-pongate adapter install ./adapters/datacom
-pongate adapter install ./adapters/mysql
+```bash
+git clone https://github.com/Pedrvisk/pongate.git
+git clone https://github.com/Pedrvisk/pongate-adapters.git
+cd pongate-adapters
+cargo build --locked --release --manifest-path adapters/ssh/Cargo.toml
 ```
-
-The native MySQL directory contains source and a Windows manifest, not a ready-to-install executable. On Windows, run from the clone root in PowerShell with Rust 1.94 or later:
 
 ```powershell
-Set-Location ./adapters/mysql-native
-cargo build --locked --release
-New-Item -ItemType Directory -Path dist -Force | Out-Null
-Copy-Item target/release/pongate-mysql.exe dist/pongate-mysql.exe
-Copy-Item pongate-adapter.windows.toml dist/pongate-adapter.toml
-pongate adapter install ./dist
+git clone https://github.com/Pedrvisk/pongate.git
+git clone https://github.com/Pedrvisk/pongate-adapters.git
+Set-Location pongate-adapters
+cargo build --locked --release --manifest-path adapters/ssh/Cargo.toml
 ```
 
-Both MySQL variants use the adapter name `mysql`. Installing one replaces the other. Review permissions and reapply database and credential grants after switching. Check them with `pongate adapter show mysql`.
+After [installing SSH](adapters/ssh/README.md), in Bash or PowerShell:
+
+```text
+pongate run adapters/ssh/examples/show-version.pg --device sw01
+```
+
+**Install only trusted executables.** They run without a sandbox and can receive the selected credential. SSH, Telnet and NETCONF accept `user` and `password`, SNMP accepts `community`, and MySQL accepts a URL or username and password. Prefer the vault. Never commit secrets. Telnet sends data in clear text.
+
+See the [contribution guide](adapters/README.md). To publish a package, dispatch `release-native.yml` on `main` with its name and tag (for example, `ssh` and `ssh-native-v0.1.0`). Review the generated catalog entry before updating the index.
 
 ## Submit a native adapter
 
 1. Publish the source code, `pongate-adapter.toml` manifest, and build instructions. Document what the adapter does, its supported targets, and why each permission is needed.
-2. For each target, upload the manifest and executable as two separate assets to a versioned GitHub release. Do not use a ZIP or tarball. The manifest must declare the same adapter name as the index entry and specify the executable filename. On Windows, the executable filename must end in `.exe`. The v1 catalog cannot install drivers.
+2. Publish the manifest, executable and each declared driver as separate assets per target. Use `.exe` on Windows. The optional `targets[target].drivers` maps each driver name to its asset (up to 64 KiB).
 3. Download the release assets, calculate their exact sizes and SHA-256 hashes, and open a proposal in this repository linking the source code and release and including the proposed index entry. Do not include credentials, private configuration, or other secrets.
 4. Maintainers check that the artifacts match the source, test local installation, review declared permissions, and verify asset metadata. Entries are added only after approval. Publish a new version rather than replacing an indexed asset.
 

@@ -1,15 +1,13 @@
 [adapter]
 name = "mysql"
 version = "0.1.0"
-description = "MySQL and MariaDB: queries and writes from scripts"
-pongate = ">=0.17"
-wasm = "adapter.wasm"
+description = "MySQL/MariaDB queries and writes from scripts"
+pongate = ">=0.18"
+native = "pongate-mysql"
 
 [provides]
 tags = ["mysql"]
 
-# Nenhum banco vem liberado: o admin libera cada um depois de instalar
-# (pongate adapter allow mysql --db host:porta [--secret credencial]).
 [permissions]
 net = []
 secrets = []
@@ -17,11 +15,11 @@ db = []
 
 [config.url]
 type = "string"
-description = "Default URL when the tag omits url (e.g. mysql://10.0.0.5:3306/inventario, without a password)"
+description = "Default database URL, without credentials"
 
 [config.credential]
 type = "string"
-description = "Default vault credential (username and password) when the tag omits it"
+description = "Default vault credential"
 
 [config.limit]
 type = "integer"

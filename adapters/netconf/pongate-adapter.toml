@@ -1,0 +1,33 @@
+[adapter]
+name = "netconf"
+version = "0.1.0"
+description = "Run NETCONF operations over SSH"
+pongate = ">=1.5.0"
+native = "pongate-netconf"
+
+[provides]
+tags = ["netconf"]
+
+[permissions]
+net = []
+secrets = []
+db = []
+
+[config.credential]
+type = "string"
+description = "Default vault username and password credential"
+
+[config.host_key_policy]
+type = "string"
+default = "accept-new"
+description = "Host key verification: accept-new, strict, or accept-any (unsafe)"
+
+[config.connect_timeout]
+type = "integer"
+default = "15"
+description = "Connection timeout in seconds"
+
+[config.timeout]
+type = "string"
+default = "30s"
+description = "RPC timeout"

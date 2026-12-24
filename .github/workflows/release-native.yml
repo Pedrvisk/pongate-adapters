@@ -1,0 +1,117 @@
+name: Release native adapter
+
+on:
+  workflow_dispatch:
+    inputs:
+      adapter:
+        description: Adapter to release
+        required: true
+        type: choice
+        options:
+          - mysql
+          - datacom
+          - ssh
+          - telnet
+          - snmp
+          - netconf
+      tag:
+        description: Release tag matching the adapter version (ADAPTER-native-vMAJOR.MINOR.PATCH)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-release-${{ inputs.tag }}
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      matrix:
+        include:
+          - runner: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+          - runner: windows-2022
+            target: x86_64-pc-windows-msvc
+          - runner: macos-15
+            target: aarch64-apple-darwin
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pongate-adapters
+      - uses: actions/checkout@v4
+        with:
+          repository: Pedrvisk/pongate
+          path: pongate
+          persist-credentials: false
+      - name: Build and stage assets
+        shell: bash
+        working-directory: pongate-adapters/adapters/${{ inputs.adapter }}
+        env:
+          ADAPTER: ${{ inputs.adapter }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          rustup toolchain install 1.94.0 --profile minimal --target "$TARGET"
+          cargo +1.94.0 build --locked --release --target-dir target --target "$TARGET"
+          manifest=pongate-adapter.toml
+          suffix=
+          if [[ "$TARGET" == *-windows-* ]]; then
+            manifest=pongate-adapter.windows.toml
+            suffix=.exe
+          fi
+          mkdir -p dist
+          cp "$manifest" "dist/pongate-adapter-$TARGET.toml"
+          cp "target/$TARGET/release/pongate-$ADAPTER$suffix" "dist/pongate-$ADAPTER-$TARGET$suffix"
+          if [[ "$ADAPTER" == datacom ]]; then
+            cp drivers/datacom_dmos.toml "dist/datacom_dmos-$TARGET.toml"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.adapter }}-native-${{ matrix.target }}
+          path: pongate-adapters/adapters/${{ inputs.adapter }}/dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    defaults:
+      run:
+        working-directory: pongate-adapters
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pongate-adapters
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ inputs.adapter }}-native-*
+          path: pongate-adapters/dist
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate catalog fragment
+        env:
+          ADAPTER: ${{ inputs.adapter }}
+          TAG: ${{ inputs.tag }}
+        run: python scripts/native-release-catalog.py dist "$GITHUB_REPOSITORY" "$ADAPTER" "$TAG" > "$ADAPTER-native-catalog.json"
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ADAPTER: ${{ inputs.adapter }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          existing=$(git ls-remote --tags origin "refs/tags/$TAG")
+          if [[ -n "$existing" ]]; then
+            echo "Release tag already exists: $TAG" >&2
+            exit 1
+          fi
+          gh release create "$TAG" dist/"$ADAPTER"-native-*/* --target "$GITHUB_SHA" --title "$ADAPTER native $TAG" --generate-notes
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.adapter }}-native-catalog
+          path: pongate-adapters/${{ inputs.adapter }}-native-catalog.json
+          if-no-files-found: error

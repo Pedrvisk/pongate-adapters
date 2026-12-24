@@ -1,0 +1,36 @@
+[adapter]
+name = "telnet"
+version = "0.1.0"
+description = "Run interactive CLI commands over Telnet"
+pongate = ">=1.5.0"
+native = "pongate-telnet.exe"
+
+[provides]
+tags = ["telnet"]
+
+[permissions]
+net = []
+secrets = []
+db = []
+
+[config.credential]
+type = "string"
+description = "Default vault username and password credential"
+
+[config.connect_timeout]
+type = "integer"
+default = "15"
+description = "Connection timeout in seconds"
+
+[config.timeout]
+type = "string"
+default = "30s"
+description = "Command timeout"
+
+[config.mode]
+type = "string"
+description = "CLI mode"
+
+[config.expect]
+type = "string"
+description = "CLI prompt pattern"

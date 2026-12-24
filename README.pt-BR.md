@@ -1,43 +1,43 @@
-# Catálogo de adaptadores do Pongate
+# Adapters do Pongate
 
 [English](README.md)
 
-Repositório oficial de adaptadores da comunidade para o [Pongate](https://github.com/Pedrvisk/pongate). O [índice v1](catalog-v1.json) lista apenas versões nativas revisadas e está vazio no momento. Os adaptadores WASM abaixo são instalados a partir de um clone local, não do índice.
+Este repositório mantém os pacotes nativos, exemplos, testes e releases do [Pongate](https://github.com/Pedrvisk/pongate). O [catálogo](catalog-v1.json) lista apenas releases revisadas. Enquanto a entrada não estiver disponível, compile o pacote e siga o guia de instalação correspondente.
 
-## Adaptadores neste repositório
+## Pacotes
 
-| Adaptador | O que faz | Versão mínima do Pongate |
-| --- | --- | --- |
-| [Datacom WASM](adapters/datacom) | Disponibiliza o driver CLI/SSH `datacom_dmos` para OLTs e switches DmOS. A tag `<datacom>` converte a saída da CLI em JSON. | 0.16 |
-| [MySQL WASM](adapters/mysql) | Executa consultas e escritas em MySQL ou MariaDB a partir de scripts, por meio de um componente WASM. | 0.17 |
-| [MySQL nativo](adapters/mysql-native) | Executa consultas e escritas em MySQL ou MariaDB a partir de scripts, por meio de um processo local. | 0.18 |
+[Datacom](adapters/datacom/) · [MySQL](adapters/mysql/) · [SNMP](adapters/snmp/) · [SSH](adapters/ssh/) · [Telnet](adapters/telnet/) · [NETCONF](adapters/netconf/)
 
-## Instalação local
+Clone os repositórios lado a lado. Use Rust 1.94 ou superior. Depois de instalar o adapter SSH e autorizar o destino, execute o exemplo com a credencial do cofre de `sw01`.
 
-Execute os comandos na raiz do clone. Os dois diretórios de pacotes WASM contêm o manifesto e o arquivo `adapter.wasm`:
-
-```text
-pongate adapter install ./adapters/datacom
-pongate adapter install ./adapters/mysql
+```bash
+git clone https://github.com/Pedrvisk/pongate.git
+git clone https://github.com/Pedrvisk/pongate-adapters.git
+cd pongate-adapters
+cargo build --locked --release --manifest-path adapters/ssh/Cargo.toml
 ```
-
-O diretório do MySQL nativo contém o código-fonte e um manifesto para Windows, mas não contém um executável pronto para instalação. No Windows, execute os comandos na raiz do clone, no PowerShell, com Rust 1.94 ou posterior:
 
 ```powershell
-Set-Location ./adapters/mysql-native
-cargo build --locked --release
-New-Item -ItemType Directory -Path dist -Force | Out-Null
-Copy-Item target/release/pongate-mysql.exe dist/pongate-mysql.exe
-Copy-Item pongate-adapter.windows.toml dist/pongate-adapter.toml
-pongate adapter install ./dist
+git clone https://github.com/Pedrvisk/pongate.git
+git clone https://github.com/Pedrvisk/pongate-adapters.git
+Set-Location pongate-adapters
+cargo build --locked --release --manifest-path adapters/ssh/Cargo.toml
 ```
 
-As duas variantes do MySQL usam o nome `mysql`. Instalar uma substitui a outra. Revise as permissões e reaplique as autorizações de acesso ao banco e às credenciais após a troca. Confira as autorizações com `pongate adapter show mysql`.
+Após a [instalação do SSH](adapters/ssh/README.md), no Bash ou PowerShell:
+
+```text
+pongate run adapters/ssh/examples/show-version.pg --device sw01
+```
+
+**Instale apenas executáveis confiáveis.** Eles rodam sem sandbox e podem receber a credencial selecionada. SSH, Telnet e NETCONF aceitam `user` e `password`, SNMP aceita `community` e MySQL aceita URL ou usuário e senha. Prefira o cofre. Não versione segredos. Telnet transmite dados sem criptografia.
+
+Consulte o [guia de contribuição](adapters/README.md). Para publicar um pacote, execute `release-native.yml` na `main` com o nome e a tag (por exemplo, `ssh` e `ssh-native-v0.1.0`). Revise o catálogo gerado antes de alterar o índice.
 
 ## Enviar um adaptador nativo
 
 1. Publique o código-fonte, o manifesto `pongate-adapter.toml` e as instruções de compilação. Documente o que o adaptador faz, os alvos compatíveis e por que cada permissão é necessária.
-2. Para cada alvo, publique o manifesto e o executável como dois arquivos separados em uma release versionada no GitHub. Não use ZIP nem tarball. O manifesto deve declarar o mesmo nome de adaptador da entrada no índice e especificar o nome do executável. No Windows, o nome do executável deve terminar em `.exe`. O catálogo v1 não instala drivers.
+2. Publique o manifesto, o executável e cada driver declarado como arquivos separados por plataforma. Use `.exe` no Windows. O campo opcional `targets[target].drivers` associa cada nome de driver ao arquivo correspondente (até 64 KiB).
 3. Baixe os arquivos da release, calcule os tamanhos exatos e os hashes SHA-256 e abra uma proposta neste repositório com links para o código-fonte e a release e com a entrada proposta para o índice. Não inclua credenciais, configurações privadas nem outros segredos.
 4. A equipe de manutenção confere se os artefatos correspondem ao código-fonte, testa a instalação local, revisa as permissões declaradas e verifica os dados dos arquivos. A entrada só é adicionada após aprovação. Publique uma nova versão em vez de substituir um arquivo já indexado.
 

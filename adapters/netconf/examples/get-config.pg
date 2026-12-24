@@ -1,0 +1,2 @@
+<netconf op="get-config" source="running" timeout="30s" as="cfg"/>
+<log>{{ device.name }}: received {{ cfg.raw | length }} bytes</log>

@@ -1,0 +1,51 @@
+name: Adapter integration
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: pongate
+          MYSQL_DATABASE: pongate
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -ppongate"
+          --health-interval 5s --health-timeout 5s --health-retries 30
+    env:
+      PONGATE_TEST_MYSQL: mysql://root:pongate@127.0.0.1:3306/pongate
+      PONGATE_NATIVE_MYSQL_BIN: ${{ github.workspace }}/pongate-adapters/adapters/mysql/target/debug/pongate-mysql
+      PONGATE_NATIVE_DATACOM_BIN: ${{ github.workspace }}/pongate-adapters/adapters/datacom/target/debug/pongate-datacom
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pongate-adapters
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Pedrvisk/pongate
+          path: pongate
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build workers
+        run: |
+          cargo build --locked --manifest-path pongate-adapters/adapters/datacom/Cargo.toml
+          cargo build --locked --manifest-path pongate-adapters/adapters/mysql/Cargo.toml
+      - name: Run external tests in the CLI and host test harnesses
+        working-directory: pongate
+        run: |
+          mkdir -p crates/pongate-adapter-host/tests bins/pongate/tests
+          cp ../pongate-adapters/tests/mysql_host.rs crates/pongate-adapter-host/tests/
+          cp ../pongate-adapters/tests/{mysql,datacom}.rs bins/pongate/tests/
+          cargo test --locked -p pongate-adapter-host --test mysql_host
+          cargo test --locked -p pongate --test mysql --test datacom
+          cargo run --locked -p pongate -- validate ../pongate-adapters/adapters/*/examples/*.pg
